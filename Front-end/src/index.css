@@ -1,0 +1,273 @@
+/* --- Reset Básico e Estilos Globais --- */
+:root {
+  font-family: 'Poppins', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  font-weight: 400;
+
+  color: #333;
+  background-color: #f4f4f9; /* Um cinza claro e suave para o fundo */
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex; /* Usamos flexbox para melhor controle */
+  flex-direction: column; /* Organiza os itens em coluna */
+  align-items: center; /* Centraliza o container na horizontal */
+  min-height: 100vh;
+}
+
+/* --- O Contêiner Principal da Aplicação --- */
+.container {
+  max-width: 600px;
+  width: 100%;
+  margin: 2rem 1rem; /* Adiciona margem em cima/baixo e nas laterais */
+  padding: 2rem;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* --- Tipografia --- */
+h1 {
+  font-size: 2.2em;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #2c3e50;
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 1.3em;
+  font-weight: 500;
+  color: #34495e;
+  border-bottom: 2px solid #ecf0f1;
+  padding-bottom: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+/* --- Estilização dos Formulários --- */
+input[type="text"],
+input[type="tel"],
+input[type="date"],
+select {
+  width: 100%;
+  padding: 12px;
+  margin-top: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 1em;
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box; /* Garante que o padding não aumente a largura total */
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+/* --- Estrutura e Botões --- */
+section {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.horarios-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* Espaçamento entre os botões */
+}
+
+.horario-btn {
+  padding: 10px 15px;
+  border: 1px solid #007bff;
+  background-color: transparent;
+  color: #007bff;
+  cursor: pointer;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+}
+
+.horario-btn:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.horario-btn.selecionado {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-confirmar {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background-color: #28a745; /* Um verde para confirmação */
+  color: white;
+  font-size: 1.2em;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.btn-confirmar:disabled {
+  background-color: #96d3a4;
+  cursor: not-allowed;
+}
+
+.btn-confirmar:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.agendamento-card {
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  background-color: #f9f9f9;
+}
+
+.agendamento-card p {
+  margin: 0.5rem 0;
+}
+
+.status {
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.9em;
+  color: white;
+}
+
+.status-agendado { background-color: #007bff; }
+.status-concluido { background-color: #28a745; }
+.status-cancelado, .status-cancelado_pelo_cliente { background-color: #6c757d; }
+
+.agendamento-actions {
+  margin-top: 1rem;
+  border-top: 1px solid #e0e0e0;
+  padding-top: 1rem;
+}
+
+.btn-cancelar, .btn-remarcar {
+  border: none;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.btn-cancelar {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-remarcar {
+  background-color: #ffc107;
+  color: #212529;
+  margin-right: 10px;
+}
+
+/* --- Estilos para o Modal --- */
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  max-width: 500px;
+  width: 90%;
+  outline: none;
+}
+
+.modal-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btn-copiar {
+  border: 1px solid #17a2b8;
+  background-color: transparent;
+  color: #17a2b8;
+  border-radius: 8px;
+  padding: 5px 10px; /* Um pouco menor para caber bem na tabela */
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease-in-out;
+  margin-right: 5px;
+}
+
+.btn-copiar:hover {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.servicos-checkbox-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* Espaçamento entre os itens */
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  background-color: #f9f9f9;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.checkbox-item input[type="checkbox"] {
+  width: auto; /* Reseta a largura total que definimos antes */
+  margin-right: 10px;
+  transform: scale(1.2); /* Deixa o checkbox um pouco maior */
+}
+
+.checkbox-item label {
+  font-weight: 500;
+}
+
+.agendamento-resumo {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background-color: #e9f7ef;
+  border-left: 5px solid #28a745;
+  border-radius: 8px;
+}
+
+.agendamento-resumo h3 {
+  margin-top: 0;
+  color: #155724;
+}
+.horario-dia-card {
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+.horario-inputs {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin: 1rem 0;
+}

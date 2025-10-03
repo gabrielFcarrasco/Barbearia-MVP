@@ -1,0 +1,13 @@
+# Ambiente Virtual
+venv/
+
+# Arquivos de cache do Python
+__pycache__/
+*.pyc
+
+# Arquivos de banco de dados local (se usar sqlite)
+*.sqlite3
+db.sqlite3
+
+# Arquivo de segredos (vamos criar a seguir)
+.env
